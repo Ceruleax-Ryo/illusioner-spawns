@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "modid",
+  "version": "${version}",
+  "name": "Mod Template",
+  "description": "TODO: one-line description.",
+  "authors": ["Ceruleax Ryo"],
+  "contact": {
+    "homepage": "https://github.com/OWNER/REPO",
+    "sources": "https://github.com/OWNER/REPO",
+    "issues": "https://github.com/OWNER/REPO/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.ExampleMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
