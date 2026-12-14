@@ -10,4 +10,4 @@ pluginManagement {
 }
 
 // Keep in sync with the mod id; it also names the output jar.
-rootProject.name = 'modid'
+rootProject.name = 'illusioner_spawns'

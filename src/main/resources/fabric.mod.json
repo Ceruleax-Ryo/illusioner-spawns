@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "id": "modid",
+  "id": "illusioner_spawns",
   "version": "${version}",
-  "name": "Mod Template",
-  "description": "TODO: one-line description.",
+  "name": "Illusioner Spawns",
+  "description": "Adds the Illusioner to woodland mansions and raids. Server-side only.",
   "authors": ["Ceruleax Ryo"],
   "contact": {
-    "homepage": "https://github.com/OWNER/REPO",
-    "sources": "https://github.com/OWNER/REPO",
-    "issues": "https://github.com/OWNER/REPO/issues"
+    "homepage": "https://github.com/Ceruleax-Ryo/illusioner_spawns",
+    "sources": "https://github.com/Ceruleax-Ryo/illusioner_spawns",
+    "issues": "https://github.com/Ceruleax-Ryo/illusioner_spawns/issues"
   },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.example.ExampleMod"]
+    "main": ["io.github.ceruleaxryo.illusionerspawns.IllusionerSpawns"]
   },
+  "mixins": ["illusioner_spawns.mixins.json"],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.4",
-    "java": ">=25",
-    "fabric-api": "*"
+    "java": ">=25"
   }
 }

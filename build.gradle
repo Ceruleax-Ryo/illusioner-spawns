@@ -7,9 +7,6 @@ dependencies {
     // Versions live in gradle.properties.
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-    // Remove this line (and "fabric-api" in fabric.mod.json) if the mod does not need Fabric API.
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 processResources {
@@ -78,9 +75,7 @@ publishMods {
     modrinth {
         accessToken = providers.environmentVariable('MODRINTH_TOKEN')
         projectId = modrinth_project_id
-        minecraftVersions.add(minecraft_version)
-        requires('fabric-api') // remove if the mod does not need Fabric API
-    }
+        minecraftVersions.add(minecraft_version)    }
 
     curseforge {
         accessToken = providers.environmentVariable('CURSEFORGE_API_KEY')
@@ -88,9 +83,7 @@ publishMods {
         minecraftVersions.add(minecraft_version)
         // CurseForge requires at least one environment. Adjust per mod (server-only: client = false).
         client = true
-        server = true
-        requires('fabric-api') // remove if the mod does not need Fabric API
-    }
+        server = true    }
 
     github {
         accessToken = providers.environmentVariable('GITHUB_TOKEN')

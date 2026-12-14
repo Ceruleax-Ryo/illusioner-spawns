@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "io.github.ceruleaxryo.illusionerspawns.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "RaidMixin",
+    "WoodlandMansionPieceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
