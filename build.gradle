@@ -65,6 +65,7 @@ def releaseNotes = providers.fileContents(layout.projectDirectory.file('CHANGELO
 publishMods {
     // Minecraft 26.1+ is unobfuscated, so the plain jar is the release artifact (no remapJar).
     file = jar.archiveFile
+    displayName = "Illusioner Spawns ${project.version} for Minecraft ${minecraft_version}"
     changelog = releaseNotes
     type = STABLE
     modLoaders.add('fabric')
@@ -85,7 +86,8 @@ publishMods {
         minecraftVersions.add(minecraft_version)
         // CurseForge requires at least one environment. Adjust per mod (server-only: client = false).
         client = true
-        server = true    }
+        server = true
+    }
 
     github {
         accessToken = providers.environmentVariable('GITHUB_TOKEN')
