@@ -6,9 +6,9 @@
   "description": "Adds the Illusioner to woodland mansions and raids. Server-side only.",
   "authors": ["Ceruleax Ryo"],
   "contact": {
-    "homepage": "https://github.com/Ceruleax-Ryo/illusioner_spawns",
-    "sources": "https://github.com/Ceruleax-Ryo/illusioner_spawns",
-    "issues": "https://github.com/Ceruleax-Ryo/illusioner_spawns/issues"
+    "homepage": "https://github.com/Ceruleax-Ryo/illusioner-spawns",
+    "sources": "https://github.com/Ceruleax-Ryo/illusioner-spawns",
+    "issues": "https://github.com/Ceruleax-Ryo/illusioner-spawns/issues"
   },
   "license": "MIT",
   "icon": "assets/illusioner_spawns/icon.png",
