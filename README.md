@@ -27,7 +27,7 @@ On first launch the mod creates `config/illusioner_spawns.json` and reads it onc
 
 - Only woodland mansions generated after the mod is installed are affected.
 - With the default config, Easy raids (three waves) never contain Illusioners, Normal raids get them from wave 5, and Hard raids from wave 5 through wave 7. The bonus wave, when the raid omen level is at least 2, is included.
-- Illusioners keep their vanilla behavior, stats and loot. Their vanilla loot table is empty, so they drop nothing.
+- Illusioners keep their vanilla behavior, stats and drops; the mod does not add or change loot. They can drop the bow they spawn with under the normal equipment drop rules (8.5% chance, increased by Looting) and drop experience when killed by a player or a tamed wolf.
 - Mansion chest loot in the same chunk can differ from vanilla because the replacement consumes the worldgen random source.
 
 ## Building
