@@ -10,6 +10,26 @@ Adds the Illusioner to vanilla survival. It can replace some of the vindicators 
 
 Fabric API is not required.
 
+## Configuration
+
+On first launch the mod creates `config/illusioner_spawns.json` and reads it once at startup. Restart the game or server after editing it. Out-of-range values are clamped, and an unreadable file falls back to the defaults.
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Enables both features. |
+| `mansion.enabled` | `true` | Replaces some vindicators in woodland mansions. |
+| `mansion.chance` | `0.2` | Chance, from 0 to 1, that a `Warrior` marker spawns an Illusioner instead of a Vindicator. |
+| `raid.enabled` | `true` | Adds Illusioners to raids. |
+| `raid.minWave` | `5` | First wave that includes Illusioners; later waves and the bonus wave also get them. |
+| `raid.count` | `1` | Illusioners added to each qualifying wave. |
+
+## Behavior
+
+- Only woodland mansions generated after the mod is installed are affected.
+- With the default config, Easy raids (three waves) never contain Illusioners, Normal raids get them from wave 5, and Hard raids from wave 5 through wave 7. The bonus wave, when the raid omen level is at least 2, is included.
+- Illusioners keep their vanilla behavior, stats and loot. Their vanilla loot table is empty, so they drop nothing.
+- Mansion chest loot in the same chunk can differ from vanilla because the replacement consumes the worldgen random source.
+
 ## Building
 
 ```
