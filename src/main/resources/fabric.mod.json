@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "illusioner_spawns",
+  "id": "illusioner-spawns",
   "version": "${version}",
   "name": "Illusioner Spawns",
   "description": "Adds the Illusioner to woodland mansions and raids. Server-side only.",
@@ -11,12 +11,12 @@
     "issues": "https://github.com/Ceruleax-Ryo/illusioner-spawns/issues"
   },
   "license": "MIT",
-  "icon": "assets/illusioner_spawns/icon.png",
+  "icon": "assets/illusioner-spawns/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["io.github.ceruleaxryo.illusionerspawns.IllusionerSpawns"]
   },
-  "mixins": ["illusioner_spawns.mixins.json"],
+  "mixins": ["illusioner-spawns.mixins.json"],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.4",

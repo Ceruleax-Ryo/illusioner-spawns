@@ -9,5 +9,5 @@ pluginManagement {
     }
 }
 
-// Keep in sync with the mod id; it also names the output jar.
-rootProject.name = 'illusioner_spawns'
+// Keep in sync with the mod id; the release archive name is configured in build.gradle.
+rootProject.name = 'illusioner-spawns'

@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Settings from config/illusioner_spawns.json, loaded once on first access. */
+/** Settings from config/illusioner-spawns.json, loaded once on first access. */
 public final class IllusionerSpawnsConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final IllusionerSpawnsConfig INSTANCE = load();

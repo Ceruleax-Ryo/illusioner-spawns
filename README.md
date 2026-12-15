@@ -12,7 +12,7 @@ Fabric API is not required.
 
 ## Configuration
 
-On first launch the mod creates `config/illusioner_spawns.json` and reads it once at startup. Restart the game or server after editing it. Out-of-range values are clamped, and an unreadable file falls back to the defaults.
+On first launch the mod creates `config/illusioner-spawns.json` and reads it once at startup. Restart the game or server after editing it. Out-of-range values are clamped, and an unreadable file falls back to the defaults.
 
 | Field | Default | Description |
 | --- | --- | --- |
