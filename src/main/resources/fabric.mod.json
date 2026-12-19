@@ -3,7 +3,7 @@
   "id": "illusioner-spawns",
   "version": "${version}",
   "name": "Illusioner Spawns",
-  "description": "Adds the Illusioner to woodland mansions and raids. Server-side only.",
+  "description": "Brings illusioners into woodland mansions and village raids with configurable spawn rules. Only the server needs the mod in multiplayer.",
   "authors": ["Ceruleax Ryo"],
   "contact": {
     "homepage": "https://github.com/Ceruleax-Ryo/illusioner-spawns",

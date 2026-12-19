@@ -1,71 +1,129 @@
+<div align="center">
+
+<img src="src/main/resources/assets/illusioner-spawns/icon.png" width="112" alt="Illusioner Spawns icon">
+
 # Illusioner Spawns
 
-Illusioner Spawns is a server-side Fabric mod that lets you encounter illusioners in woodland mansions and raids. They keep their vanilla behavior, stats, and drops.
+**Meet Minecraft's illusioner in woodland mansions and village raids.**
 
-## Woodland mansions
+[![Build](https://github.com/Ceruleax-Ryo/illusioner-spawns/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Ceruleax-Ryo/illusioner-spawns/actions/workflows/build.yml)
+![Minecraft 26.4](https://img.shields.io/badge/Minecraft-26.4-497446?style=flat-square)
+![Fabric Loader](https://img.shields.io/badge/Fabric-Server--side-695586?style=flat-square)
+[![License MIT](https://img.shields.io/badge/License-MIT-385876?style=flat-square)](LICENSE)
 
-By default, each vindicator in a newly generated mansion has a **20% chance** of being replaced by an illusioner. Evokers are never replaced. Existing mansions stay as they are.
+[**CurseForge**](https://www.curseforge.com/minecraft/mc-mods/illusioner-spawns) · [**GitHub Releases**](https://github.com/Ceruleax-Ryo/illusioner-spawns/releases/latest) · [Configuration](#configuration) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/Ceruleax-Ryo/illusioner-spawns/issues)
 
-## Raids
+</div>
 
-By default, **one illusioner** joins each wave starting with **wave 5**. It fights alongside the usual raiders rather than replacing one of them.
+Open a mansion door and you might face a room full of mirror images where you'd usually find a vindicator. Illusioner Spawns brings the vanilla illusioner into survival with its original spells, stats, and drops.
 
-| Difficulty | Waves with illusioners |
-| --- | --- |
-| Easy | None |
-| Normal | Wave 5 + bonus wave |
-| Hard | Waves 5–7 + bonus wave |
+**On a server, only the host needs the mod.** Players can join with vanilla clients. In singleplayer, install it in your own Fabric instance.
 
-On Normal and Hard, the bonus wave occurs at Raid Omen level II or higher.
+## Where to find illusioners
+
+### Woodland mansions
+
+Each vindicator in a newly generated mansion has a **20% chance** of being replaced by an illusioner. Each roll is independent, so you might find several illusioners in one mansion and none in the next. Evokers keep their usual spots.
+
+You can keep your existing world. Previously generated mansions stay as they are, so explore new terrain to find one with illusioners.
+
+### Village raids
+
+By default, **one extra illusioner** joins each wave from **wave 5** onward. It fights alongside the usual raiders and counts toward raid progress. This works in existing worlds as soon as the mod is installed.
+
+| Difficulty | Regular waves with illusioners | Extra illusioners in a bonus wave |
+| --- | --- | --- |
+| Easy | None | 0 |
+| Normal | Wave 5 | 1 |
+| Hard | Waves 5–7 | 1 |
+
+On Normal and Hard, Raid Omen II or higher triggers a bonus wave. To include illusioners on Easy, lower `raid.minWave` to `3`.
 
 ## Installation
 
-Requires Minecraft 26.4, Fabric Loader 0.20.1 or later, and Java 25 or later. **Fabric API is not required.**
+For **Minecraft Java Edition 26.4**, use **Fabric Loader 0.20.1+** and **Java 25+**. You don't need Fabric API.
 
-- **Multiplayer:** Put the mod JAR in the server's `mods` folder. Players can join with an unmodified client.
-- **Single-player:** Put the JAR in your Fabric instance's `mods` folder.
+1. Download the JAR from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/illusioner-spawns) or [GitHub Releases](https://github.com/Ceruleax-Ryo/illusioner-spawns/releases/latest).
+2. Put it in the `mods` folder of your Fabric server or singleplayer instance.
+3. Start the server or game. The default settings work immediately.
 
 ## Configuration
 
-The mod creates `config/illusioner-spawns.json` on first launch. Restart the game or server after editing the file.
+The first launch creates `config/illusioner-spawns.json`. On multiplayer servers, edit the server's copy. Restart the server or game to apply changes.
 
-You can configure mansions and raids separately. For example, to keep illusioners in mansions but leave raids unchanged, set `enabled` to `false` inside the `raid` object. Leave the top-level `enabled` set to `true`.
+```json
+{
+  "enabled": true,
+  "mansion": {
+    "enabled": true,
+    "chance": 0.2
+  },
+  "raid": {
+    "enabled": true,
+    "minWave": 5,
+    "count": 1
+  }
+}
+```
 
-| Setting | Default | Description |
+| Setting | Default | What it controls |
 | --- | --- | --- |
 | `enabled` | `true` | Set to `false` to disable both features. |
-| `mansion.enabled` | `true` | Allow illusioners to replace vindicators in new mansions. |
-| `mansion.chance` | `0.2` | Replacement chance per vindicator, from `0` (never) to `1` (always). |
+| `mansion.enabled` | `true` | Allow replacements in new mansions. |
+| `mansion.chance` | `0.2` | Chance per vindicator, from `0` (never) to `1` (always). |
 | `raid.enabled` | `true` | Allow illusioners to join raids. |
-| `raid.minWave` | `5` | First wave with illusioners, counting from `1`. The same rule applies to bonus waves. |
-| `raid.count` | `1` | Number of illusioners added to each qualifying wave. The minimum is `0`. |
+| `raid.minWave` | `5` | First qualifying wave, counting from `1`. Bonus waves follow the same rule. |
+| `raid.count` | `1` | Number of extra illusioners per qualifying wave. Minimum of `0`. |
 
-The mod clamps out-of-range values to the nearest valid value. If it can't read or parse the file, it logs an error and uses the defaults.
+### Common changes
+
+- **Mansions only** — Set `"enabled": false` inside `raid` and keep the top-level `enabled` set to `true`.
+- **Rarer encounters** — Set `"chance": 0.05` inside `mansion` for a 5% chance per vindicator.
+- **Tougher raids** — Set `"minWave": 3` and `"count": 2` inside `raid` to add two illusioners to every wave from the third onward.
+
+The mod clamps out-of-range numbers to the closest allowed value. If it can't read or parse the file, it logs an error and uses the defaults.
 
 ## Technical notes
 
-- **Mansion generation:** The mod checks each `Warrior` marker independently. It leaves `Mage` markers, which spawn evokers, untouched.
-- **Chest loot:** The mod uses Minecraft's world generation random number generator to decide which vindicators to replace. This can change the contents of chests generated later in the same chunk, even with the same seed. The loot tables themselves are unchanged.
-- **Raid integration:** The mod adds illusioners through Minecraft's `Raid.joinRaid` method, so they count toward the raid just like other raiders.
+<details>
+<summary>Structure generation, chest loot, and raid integration</summary>
 
-## Building
+- [Mansion generation](src/main/java/io/github/ceruleaxryo/illusionerspawns/mixin/WoodlandMansionPieceMixin.java) checks each `Warrior` marker independently. It leaves `Mage` markers, which spawn evokers, untouched.
+- Replacement rolls use Minecraft's world generation random number generator. This can affect the contents of chests generated later in the same chunk, even with the same seed. The loot tables themselves are unchanged.
+- [Raid integration](src/main/java/io/github/ceruleaxryo/illusionerspawns/mixin/RaidMixin.java) adds illusioners through `Raid.joinRaid` after the regular wave spawns.
 
-```sh
-./gradlew build
-```
+</details>
 
-The JAR is written to `build/libs/`. Use `./gradlew runClient` or `./gradlew runServer` to launch a development instance.
+## Development
 
-## Releasing
+<details>
+<summary>Build and run with JDK 25</summary>
 
-1. Bump `version` in [gradle.properties](gradle.properties).
-2. Add a `## <version>` section to [CHANGELOG.md](CHANGELOG.md). Its contents become the release notes.
-3. Commit the changes, then run `git tag v<version>` and `git push origin v<version>`.
+| Task | macOS / Linux | Windows PowerShell |
+| --- | --- | --- |
+| Build | `./gradlew build` | `.\gradlew.bat build` |
+| Start a client | `./gradlew runClient` | `.\gradlew.bat runClient` |
+| Start a server | `./gradlew runServer` | `.\gradlew.bat runServer` |
 
-The [release workflow](.github/workflows/release.yml) builds the mod and publishes it to Modrinth, CurseForge, and GitHub Releases. Configure `MODRINTH_TOKEN` and `CURSEFORGE_API_KEY` as repository secrets. GitHub Actions supplies `GITHUB_TOKEN`.
+The playable JAR is in `build/libs/`. The `-sources.jar` contains source code for developers.
 
-When run locally, `./gradlew publishMods` performs a dry run unless all three environment variables are set.
+</details>
 
-## License
+<details>
+<summary>Publish a release</summary>
 
-[MIT](LICENSE)
+1. Update `version` in [gradle.properties](gradle.properties).
+2. Add a matching `## <version>` section to [CHANGELOG.md](CHANGELOG.md). Its contents become the release notes.
+3. Commit and push the changes. Tag that commit with `git tag v<version>` and push it with `git push origin v<version>`.
+
+The [release workflow](.github/workflows/release.yml) publishes to Modrinth, CurseForge, and GitHub Releases. Configure `MODRINTH_TOKEN` and `CURSEFORGE_API_KEY` as repository secrets. GitHub Actions supplies `GITHUB_TOKEN`.
+
+Local runs of `./gradlew publishMods` use dry-run mode unless all three environment variables are set.
+
+</details>
+
+## Feedback and license
+
+[Report a bug](https://github.com/Ceruleax-Ryo/illusioner-spawns/issues) with your Minecraft, Fabric Loader, and mod versions. Include the relevant settings and log entries.
+
+Illusioner Spawns is released under the [MIT License](LICENSE). You can include it in modpacks.
