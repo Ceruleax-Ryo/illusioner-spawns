@@ -7,7 +7,7 @@
 **Meet Minecraft's illusioner in woodland mansions and village raids.**
 
 [![Build](https://github.com/Ceruleax-Ryo/illusioner-spawns/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Ceruleax-Ryo/illusioner-spawns/actions/workflows/build.yml)
-![Minecraft 26.4](https://img.shields.io/badge/Minecraft-26.4-497446?style=flat-square)
+![Minecraft Java](https://img.shields.io/badge/Minecraft-Java%20Edition-497446?style=flat-square)
 ![Fabric Loader](https://img.shields.io/badge/Fabric-Server--side-695586?style=flat-square)
 [![License MIT](https://img.shields.io/badge/License-MIT-385876?style=flat-square)](LICENSE)
 
@@ -41,7 +41,7 @@ On Normal and Hard, Raid Omen II or higher triggers a bonus wave. To include ill
 
 ## Installation
 
-For **Minecraft Java Edition 26.4**, use **Fabric Loader 0.20.1+** and **Java 25+**. You don't need Fabric API.
+For current Minecraft and Fabric Loader compatibility, check the supported versions on the latest release download page. Use the Java version required by your Minecraft version. You don't need Fabric API.
 
 1. Download the JAR from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/illusioner-spawns) or [GitHub Releases](https://github.com/Ceruleax-Ryo/illusioner-spawns/releases/latest).
 2. Put it in the `mods` folder of your Fabric server or singleplayer instance.
@@ -97,7 +97,7 @@ The mod clamps out-of-range numbers to the closest allowed value. If it can't re
 ## Development
 
 <details>
-<summary>Build and run with JDK 25</summary>
+<summary>Build and run</summary>
 
 | Task | macOS / Linux | Windows PowerShell |
 | --- | --- | --- |
