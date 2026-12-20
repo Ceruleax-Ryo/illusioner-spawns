@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+Now supports Minecraft Java Edition 26.1, 26.1.1, 26.1.2, and 26.2. One download covers every version from 26.1 through 26.4.1.
+
+These versions store their entity type constants in a differently named class, which the mod now resolves at runtime. The mansion and raid encounters, default settings, and behavior are unchanged.
+
+Use Fabric Loader 0.20.1 or later and Java 25 or later, as required by these Minecraft versions. Fabric API is still not required. On multiplayer servers, only the server needs the mod.
+
 ## 1.0.1
 
 Now supports Minecraft Java Edition 26.3 and 26.4.1 alongside 26.4. One download covers all three versions, so pick the same file whichever of them you play.

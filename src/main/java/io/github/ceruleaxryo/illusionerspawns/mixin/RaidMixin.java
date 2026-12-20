@@ -1,10 +1,10 @@
 package io.github.ceruleaxryo.illusionerspawns.mixin;
 
+import io.github.ceruleaxryo.illusionerspawns.EntityTypesCompat;
 import io.github.ceruleaxryo.illusionerspawns.IllusionerSpawnsConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.entity.raid.Raider;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,7 +30,8 @@ public abstract class RaidMixin {
             return;
         }
         for (int i = 0; i < config.raid.count; i++) {
-            Raider illusioner = EntityTypes.ILLUSIONER.create(level, EntitySpawnReason.EVENT);
+            // The illusioner is an illager, which extends Raider, so the wave accepts it.
+            Raider illusioner = (Raider) EntityTypesCompat.illusioner().create(level, EntitySpawnReason.EVENT);
             if (illusioner != null) {
                 ((Raid) (Object) this).joinRaid(level, wave, illusioner, pos, false);
             }
