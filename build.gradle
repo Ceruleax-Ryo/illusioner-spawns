@@ -9,6 +9,10 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 }
 
+// Every version this release supports; kept in sync with the "minecraft" range in
+// fabric.mod.json. Assumed to be a contiguous range for the display names below.
+def supportedMinecraftVersions = project.supported_minecraft_versions.split(',').toList()
+
 processResources {
     def version = project.version
     inputs.property "version", version
@@ -31,7 +35,7 @@ java {
 
 tasks.withType(Jar).configureEach {
     archiveBaseName = 'illusioner-spawns-fabric'
-    archiveVersion = "${project.version}+mc${minecraft_version}"
+    archiveVersion = "${project.version}+mc${supportedMinecraftVersions.first()}-${supportedMinecraftVersions.last()}"
 }
 
 jar {
@@ -70,7 +74,7 @@ def releaseNotes = providers.fileContents(layout.projectDirectory.file('CHANGELO
 publishMods {
     // Minecraft 26.1+ is unobfuscated, so the plain jar is the release artifact (no remapJar).
     file = jar.archiveFile
-    displayName = "Illusioner Spawns ${project.version} for Minecraft ${minecraft_version}"
+    displayName = "Illusioner Spawns ${project.version} for Minecraft ${supportedMinecraftVersions.first()}-${supportedMinecraftVersions.last()}"
     changelog = releaseNotes
     type = STABLE
     modLoaders.add('fabric')
@@ -81,14 +85,14 @@ publishMods {
     modrinth {
         accessToken = providers.environmentVariable('MODRINTH_TOKEN')
         projectId = modrinth_project_id
-        minecraftVersions.add(minecraft_version)
+        minecraftVersions.addAll(supportedMinecraftVersions)
         environment = SERVER_ONLY_CLIENT_OPTIONAL
     }
 
     curseforge {
         accessToken = providers.environmentVariable('CURSEFORGE_API_KEY')
         projectId = curseforge_project_id
-        minecraftVersions.add(minecraft_version)
+        minecraftVersions.addAll(supportedMinecraftVersions)
         // CurseForge requires at least one environment. Adjust per mod (server-only: client = false).
         client = true
         server = true

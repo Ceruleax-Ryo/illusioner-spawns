@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+Now supports Minecraft Java Edition 26.3 and 26.4.1 alongside 26.4. One download covers all three versions, so pick the same file whichever of them you play.
+
+Use Fabric Loader 0.20.1 or later and Java 25 or later, as required by these Minecraft versions. Fabric API is still not required. On multiplayer servers, only the server needs the mod.
+
+The encounters, default settings, and behavior are unchanged from 1.0.0.
+
 ## 1.0.0
 
 Initial release of Illusioner Spawns for Minecraft Java Edition 26.4.
