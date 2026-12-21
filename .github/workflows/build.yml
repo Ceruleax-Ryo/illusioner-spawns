@@ -18,6 +18,10 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
+      # Cache Gradle dependencies between runs so a flaky plugin repository
+      # cannot fail a build that already resolved everything once.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
       - name: Make wrapper executable
         run: chmod +x ./gradlew
       - name: Build
